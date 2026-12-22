@@ -1,8 +1,12 @@
 import time
 from typing import Literal, Optional
 from module.config.config import Config
-from module.game.local import LocalGameController
+from module.connection_values import is_linux_local
 import sys
+if sys.platform == 'linux':
+    from module.game.linux_local import RESOLUTION, LinuxLocalGameController as LocalGameController
+else:
+    from module.game.local import LocalGameController
 if sys.platform == 'win32':
     import pywintypes
     import win32api
@@ -34,6 +38,9 @@ class StarRailController(LocalGameController):
         self._resolution_backed_up = False
         self.game_auto_hdr = None
         self._auto_hdr_backed_up = False
+        if is_linux_local('local'):
+            self.screen_resolution = RESOLUTION
+            return
         import pyautogui
         self.screen_resolution = pyautogui.size()
 
@@ -42,6 +49,8 @@ class StarRailController(LocalGameController):
         self.game_resolution = None
         self._resolution_registry_path = None
         self._resolution_backed_up = False
+        if is_linux_local('local'):
+            return
         try:
             game_path = self.game_path if isinstance(self.game_path, str) and self.game_path else None
             registry_path = get_registry_key_path(game_path) if game_path is not None else get_registry_key_path()
@@ -107,6 +116,8 @@ class StarRailController(LocalGameController):
         status_map = {"enable": "启用", "disable": "禁用", "unset": "未设置"}
         self.game_auto_hdr = None
         self._auto_hdr_backed_up = False
+        if is_linux_local('local'):
+            return
         try:
             if not isinstance(self.game_path, str) or not self.game_path:
                 self.log_debug("未配置有效的游戏路径，跳过修改游戏自动 HDR")
@@ -148,6 +159,8 @@ class StarRailController(LocalGameController):
 
     def resize_game_window(self, width: int, height: int, *, deadline: Optional[float] = None) -> bool:
         """在当前显示器的工作区内调整普通窗口的客户区尺寸。"""
+        if is_linux_local('local'):
+            return False
         try:
             hwnd = self.get_window_handle()
             if not hwnd:
@@ -270,6 +283,8 @@ class StarRailController(LocalGameController):
             self.log_debug(f"桌面分辨率: {screen_width}x{screen_height}")
 
     def change_auto_battle(self, status: bool, *, uid: Optional[str] = None) -> None:
+        if is_linux_local('local'):
+            return
         try:
             game_path = self.game_path if isinstance(self.game_path, str) and self.game_path else None
             if game_path is not None:

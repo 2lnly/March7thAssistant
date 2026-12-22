@@ -8,6 +8,7 @@ from app.content import backend
 from app.content.settings_state import config_events
 from app.overview.style import brand, text_color, tone, with_alpha
 from app.overview.widgets import Pill
+from module.connection_values import is_linux_local
 from module.localization import tr
 from utils.desktop_twin import in_desktop_twin
 from .style import solid
@@ -19,6 +20,8 @@ DETAILS = {"local": "在这台电脑上运行 PC 版游戏，支持全部任务�
            "cloud": "在浏览器中运行云游戏，可以无窗口运行，也能用 Docker 部署。",
            "adb": "通过 ADB 连接手机或模拟器，支持清体力、每日实训、领奖和历战余响。",
            "playcover": "通过 PlayCover 在 Mac 上运行 iOS 版游戏，支持清体力、每日实训、领奖和历战余响。"}
+# Linux 本地客户端的说明与 Windows 不同
+LINUX_LOCAL = (("Linux", "可后台"), "用已安装的启动器在 Wine 中运行 PC 版游戏，支持大部分任务。")
 CONNECTION_KEYS = {"control_backend", "cloud_game_enable", "ui_profile"}
 
 
@@ -35,8 +38,10 @@ class ChoiceCard(QWidget):
         self.iconWidget = IconWidget(icon_of(option.icon), self)
         self.iconWidget.setFixedSize(18, 18)
         self.titleLabel = StrongBodyLabel(option.name, self)
-        self.descriptionLabel = secondary(CaptionLabel(tr(DETAILS[option.value]) if option.value in DETAILS
-                                                       else option.description, self))
+        tags_text, details = TAGS.get(option.value, ()), DETAILS.get(option.value)
+        if is_linux_local(option.value):
+            tags_text, details = LINUX_LOCAL
+        self.descriptionLabel = secondary(CaptionLabel(tr(details) if details else option.description, self))
         self.descriptionLabel.setWordWrap(True)
         self.tags = []
         top = QHBoxLayout()
@@ -47,7 +52,7 @@ class ChoiceCard(QWidget):
         top.addSpacing(24)
         tags = QHBoxLayout()
         tags.setSpacing(6)
-        for text in TAGS.get(option.value, ()):
+        for text in tags_text:
             pill = Pill(self, height=20)
             pill.setPill(tr(text), "neutral")
             self.tags.append(pill)

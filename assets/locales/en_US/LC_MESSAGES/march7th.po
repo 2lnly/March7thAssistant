@@ -15505,3 +15505,95 @@ msgstr "Stops the run if queuing exceeds this time; set to \"Unlimited\" to keep
 
 msgid "排队超过了“最大排队等待时间”。可以错开高峰再运行，或在本页“云·星穹铁道”里调大这个时间或设为“无限制”。"
 msgstr "The queue took longer than \"Max Queue Wait Time\". Run again outside peak hours, or raise this time or set it to \"Unlimited\" under \"Cloud StarRail\" on this page."
+
+#: app/content/settings/run_mode.py
+msgid "启动命令"
+msgstr "Launch command"
+
+#: app/content/settings/run_mode.py
+msgid "自动使用已安装的 the-honkers-railway-launcher；其他启动器请填写能直接启动游戏的命令"
+msgstr "Uses the installed the-honkers-railway-launcher automatically. For another launcher, enter a command that starts the game directly"
+
+#: app/content/settings/run_mode.py
+msgid "游戏窗口"
+msgstr "Game window"
+
+#: app/content/settings/run_mode.py
+msgid "gamescope 为游戏提供独立的 1920×1080 画面和键鼠，任务运行时可以照常使用电脑；下次启动游戏时生效"
+msgstr "gamescope gives the game its own 1920×1080 picture, keyboard and mouse, so you can keep using the computer while tasks run. Takes effect the next time the game starts"
+
+#: app/content/settings/run_mode.py
+msgid "在 gamescope 窗口中运行"
+msgstr "Run in a gamescope window"
+
+#: app/content/settings/run_mode.py
+msgid "不使用 gamescope（需保持前台）"
+msgstr "Do not use gamescope (must stay in the foreground)"
+
+#: app/content/setup_model.py
+msgid "启动器：{name}"
+msgstr "Launcher: {name}"
+
+#: app/content/setup_model.py
+msgid "没有找到启动器，请在「设置 › 运行方式」填写启动命令"
+msgstr "No launcher was found. Enter a launch command in Settings › Run Mode"
+
+#: app/content/setup_model.py
+msgid "已安装 gamescope"
+msgstr "gamescope is installed"
+
+#: app/content/setup_model.py
+msgid "没有找到 gamescope，请先安装"
+msgstr "gamescope was not found. Install it first"
+
+#: app/content/setup_model.py
+msgid "已安装 xclip，可以自动兑换兑换码"
+msgstr "xclip is installed, so redemption codes can be redeemed automatically"
+
+#: app/content/setup_model.py
+msgid "没有找到 xclip，不能自动填写兑换码"
+msgstr "xclip was not found, so redemption codes cannot be entered automatically"
+
+#: app/content/setup_model.py
+msgid "启动器已就绪"
+msgstr "Launcher ready"
+
+#: app/setup/steps.py
+msgid "用你已安装的启动器运行游戏，任务运行时可以照常使用电脑"
+msgstr "Runs the game with the launcher you already have, and you can keep using the computer while tasks run"
+
+#: app/setup/steps.py
+msgid "支持清体力、每日实训、差分宇宙、货币战争和深渊等大部分任务"
+msgstr "Supports most tasks, including Trailblaze Power, Daily Training, Divergent Universe, Currency Wars and endgame challenges"
+
+#: app/setup/steps.py
+msgid "需要安装 gamescope；不支持锄大地、模拟宇宙、不可知域和欢闹厨房"
+msgstr "Requires gamescope. Field farming, Simulated Universe, Unknowable Domain and the kitchen event are not supported"
+
+#: app/setup/steps.py
+msgid "在启动器里能正常进入游戏，并且已经登录过一次"
+msgstr "The game starts normally from the launcher and you have logged in once"
+
+#: app/setup/steps.py
+msgid "关闭 MangoHud 等悬浮显示"
+msgstr "Overlays such as MangoHud are turned off"
+
+#: app/setup/steps.py
+msgid "准备本地客户端"
+msgstr "Prepare the local client"
+
+#: app/setup/steps.py
+msgid "小助手通过你已安装的启动器运行游戏，不需要选择游戏路径。"
+msgstr "The assistant runs the game with the launcher you already have, so there is no game path to choose."
+
+#: app/pages/run_mode.py
+msgid "Linux"
+msgstr "Linux"
+
+#: module/docs/catalog.py
+msgid "Linux 本地客户端"
+msgstr "Local client on Linux"
+
+#: app/pages/run_mode.py
+msgid "用已安装的启动器在 Wine 中运行 PC 版游戏，支持大部分任务。"
+msgstr "Runs the PC version in Wine with your installed launcher. Supports most tasks."

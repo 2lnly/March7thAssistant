@@ -4,7 +4,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from typing import Literal
 
-from module.connection_values import configured_backend, configured_profile, is_touch_device
+from module.connection_values import configured_backend, configured_profile, is_linux_local, is_touch_device
 from module.config import cfg
 from module.config.config import _get_env_override
 from module.localization import tr
@@ -94,6 +94,11 @@ def get_control_backend(config=None) -> ControlBackend:
     if backend in CONTROL_BACKENDS:
         return backend
     raise InvalidGameConnection(tr("无效的 control_backend：{value}，可选值为 local、cloud、adb、playcover").format(value=backend))
+
+
+def controller_captures(backend) -> bool:
+    """是否由游戏控制器取帧。只有 Windows 本地客户端使用窗口截图，Linux 本地客户端由控制器通过 X11 取帧。"""
+    return backend != "local" or is_linux_local(backend)
 
 
 def get_ui_profile(config=None) -> UIProfile:

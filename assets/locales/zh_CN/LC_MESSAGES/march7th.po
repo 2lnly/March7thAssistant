@@ -14593,3 +14593,95 @@ msgstr "排队超过该时间将停止本轮；调至“无限制”时不主动
 
 msgid "排队超过了“最大排队等待时间”。可以错开高峰再运行，或在本页“云·星穹铁道”里调大这个时间或设为“无限制”。"
 msgstr "排队超过了“最大排队等待时间”。可以错开高峰再运行，或在本页“云·星穹铁道”里调大这个时间或设为“无限制”。"
+
+#: app/content/settings/run_mode.py
+msgid "启动命令"
+msgstr "启动命令"
+
+#: app/content/settings/run_mode.py
+msgid "自动使用已安装的 the-honkers-railway-launcher；其他启动器请填写能直接启动游戏的命令"
+msgstr "自动使用已安装的 the-honkers-railway-launcher；其他启动器请填写能直接启动游戏的命令"
+
+#: app/content/settings/run_mode.py
+msgid "游戏窗口"
+msgstr "游戏窗口"
+
+#: app/content/settings/run_mode.py
+msgid "gamescope 为游戏提供独立的 1920×1080 画面和键鼠，任务运行时可以照常使用电脑；下次启动游戏时生效"
+msgstr "gamescope 为游戏提供独立的 1920×1080 画面和键鼠，任务运行时可以照常使用电脑；下次启动游戏时生效"
+
+#: app/content/settings/run_mode.py
+msgid "在 gamescope 窗口中运行"
+msgstr "在 gamescope 窗口中运行"
+
+#: app/content/settings/run_mode.py
+msgid "不使用 gamescope（需保持前台）"
+msgstr "不使用 gamescope（需保持前台）"
+
+#: app/content/setup_model.py
+msgid "启动器：{name}"
+msgstr "启动器：{name}"
+
+#: app/content/setup_model.py
+msgid "没有找到启动器，请在「设置 › 运行方式」填写启动命令"
+msgstr "没有找到启动器，请在「设置 › 运行方式」填写启动命令"
+
+#: app/content/setup_model.py
+msgid "已安装 gamescope"
+msgstr "已安装 gamescope"
+
+#: app/content/setup_model.py
+msgid "没有找到 gamescope，请先安装"
+msgstr "没有找到 gamescope，请先安装"
+
+#: app/content/setup_model.py
+msgid "已安装 xclip，可以自动兑换兑换码"
+msgstr "已安装 xclip，可以自动兑换兑换码"
+
+#: app/content/setup_model.py
+msgid "没有找到 xclip，不能自动填写兑换码"
+msgstr "没有找到 xclip，不能自动填写兑换码"
+
+#: app/content/setup_model.py
+msgid "启动器已就绪"
+msgstr "启动器已就绪"
+
+#: app/setup/steps.py
+msgid "用你已安装的启动器运行游戏，任务运行时可以照常使用电脑"
+msgstr "用你已安装的启动器运行游戏，任务运行时可以照常使用电脑"
+
+#: app/setup/steps.py
+msgid "支持清体力、每日实训、差分宇宙、货币战争和深渊等大部分任务"
+msgstr "支持清体力、每日实训、差分宇宙、货币战争和深渊等大部分任务"
+
+#: app/setup/steps.py
+msgid "需要安装 gamescope；不支持锄大地、模拟宇宙、不可知域和欢闹厨房"
+msgstr "需要安装 gamescope；不支持锄大地、模拟宇宙、不可知域和欢闹厨房"
+
+#: app/setup/steps.py
+msgid "在启动器里能正常进入游戏，并且已经登录过一次"
+msgstr "在启动器里能正常进入游戏，并且已经登录过一次"
+
+#: app/setup/steps.py
+msgid "关闭 MangoHud 等悬浮显示"
+msgstr "关闭 MangoHud 等悬浮显示"
+
+#: app/setup/steps.py
+msgid "准备本地客户端"
+msgstr "准备本地客户端"
+
+#: app/setup/steps.py
+msgid "小助手通过你已安装的启动器运行游戏，不需要选择游戏路径。"
+msgstr "小助手通过你已安装的启动器运行游戏，不需要选择游戏路径。"
+
+#: app/pages/run_mode.py
+msgid "Linux"
+msgstr "Linux"
+
+#: module/docs/catalog.py
+msgid "Linux 本地客户端"
+msgstr "Linux 本地客户端"
+
+#: app/pages/run_mode.py
+msgid "用已安装的启动器在 Wine 中运行 PC 版游戏，支持大部分任务。"
+msgstr "用已安装的启动器在 Wine 中运行 PC 版游戏，支持大部分任务。"

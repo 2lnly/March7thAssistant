@@ -119,6 +119,13 @@ def _copy_windows(text: str):
         user32.CloseClipboard()
 
 
+def copy_x11(text: str, display: str):
+    """将文本复制到指定 X 显示的剪贴板，供运行在 gamescope 等独立显示中的游戏粘贴。"""
+    if not shutil.which("xclip"):
+        raise ClipboardError("未找到 xclip，无法写入游戏的剪贴板，请先安装 xclip")
+    _run_command(["xclip", "-display", display, "-selection", "clipboard"], text)
+
+
 def _copy_linux(text: str):
     """依次尝试可用的 Linux 剪贴板工具。"""
     candidates = (

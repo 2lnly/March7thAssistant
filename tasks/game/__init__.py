@@ -8,6 +8,7 @@ from contextlib import nullcontext
 
 from module.accounts.runtime import AccountError, load_acc_and_pwd, mark_expired, prepare_launch, verify_ready
 from module.accounts.switching import renew as renew_login
+from module.connection_values import is_linux_local
 from utils.registry.gameaccount import gamereg_uid
 from .login_switch import game_login_switch
 from .starrailcontroller import GameResolutionMismatch, StarRailController
@@ -103,6 +104,8 @@ def _local_game_process_running(controller):
     try:
         if controller.is_game_running():
             return True
+        if is_linux_local("local"):
+            return controller.process_running()
         return WindowsInputApi().process_running(controller.process_name, session_id=process_session_id())
     except Exception as error:
         log.debug(f"暂未确认本地游戏进程状态：{error}")
@@ -455,6 +458,8 @@ def start_game(headless=None, *, optimize_graphics=True, screen_ready=None, pres
             auto.press_key("esc")
 
     def get_process_path(name, controller=None):
+        if is_linux_local("local"):
+            return None  # 进程的可执行文件是 Wine，不是游戏
         # 优先按当前会话游戏窗口 PID 获取路径，否则仅扫描当前桌面会话，避免跨会话读取错误客户端。
         if sys.platform == "win32" and controller is not None:
             try:
@@ -1115,6 +1120,8 @@ def ensure_IME_lang_en():
     from module.automation.input_base import background_enabled
     if background_enabled(cfg):
         return True  # 后台文本使用 Unicode 消息，不改变用户前台窗口的输入法。
+    if is_linux_local(get_control_backend(cfg)):
+        return True  # 键盘事件直接发送到游戏所在的显示，不经过桌面输入法。
     import win32api
     import win32gui
     from win32con import WM_INPUTLANGCHANGEREQUEST

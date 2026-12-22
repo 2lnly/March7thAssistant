@@ -4,6 +4,7 @@ from module.automation.automation import screenshot_retry_timeout
 from module.automation.input_base import input_deadline, input_deadline_reached, limit_input_deadline
 from module.config import cfg
 from module.config.platform import get_control_backend
+from module.connection_values import is_linux_local
 from module.logger import log
 from module.game import get_game_controller
 from module.game.adb_transport import AdbError
@@ -321,6 +322,8 @@ def _resolve_redemption_server() -> str | None:
     if sys.platform == "win32":
         from utils.registry.star_rail_setting import get_server_by_registry
         return get_server_by_registry()
+    if is_linux_local(backend):
+        return get_game_controller().game_server()
     return "cn"
 
 

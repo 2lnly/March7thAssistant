@@ -8,7 +8,7 @@ from app.card.game_path_setting_card import GamePathSettingCard
 from app.card.adb_setting_cards import AdbDeviceCard, AdbEnvironmentCard, AdbGameClientCard, AdbStatusCard, AdbAdvancedCard
 from app.card.playcover_setting_cards import PlayCoverEnvironmentCard
 from app.card.rangesettingcard1 import RangeSettingCard1
-from app.card.pushsettingcard1 import PushSettingCardEval
+from app.card.pushsettingcard1 import PushSettingCardEval, PushSettingCardStr
 from app.card.expandable_switch_setting_card import ExpandableSwitchSettingCard, ExpandableComboBoxSettingCard
 from module.config import cfg
 from module.game.cloud_webkit import is_webkit_supported_platform
@@ -77,6 +77,23 @@ def build(host):
         FIF.GAME, tr('重试失败时短暂锁定鼠标'),
         tr('仅保护必要的鼠标操作，保留键盘和暂停热键。'),
         'background_mouse_protection',
+        parent=host.card_parent,
+    )
+    host.linuxLaunchCommandCard = PushSettingCardStr(
+        tr("修改"),
+        FIF.COMMAND_PROMPT,
+        tr("启动命令"),
+        "linux_launch_command",
+        parent=host.card_parent,
+        empty_content=tr("自动使用已安装的 the-honkers-railway-launcher；其他启动器请填写能直接启动游戏的命令"),
+    )
+    host.linuxGamescopeModeCard = ComboBoxSettingCard2(
+        "linux_gamescope_mode",
+        FIF.GAME,
+        tr("游戏窗口"),
+        tr("gamescope 为游戏提供独立的 1920×1080 画面和键鼠，任务运行时可以照常使用电脑；下次启动游戏时生效"),
+        texts={tr("在 gamescope 窗口中运行"): "window", tr("无窗口运行"): "headless",
+               tr("不使用 gamescope（需保持前台）"): "off"},
         parent=host.card_parent,
     )
     if is_webkit_supported_platform():

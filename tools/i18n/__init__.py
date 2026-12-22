@@ -240,7 +240,7 @@ TABLE_SOURCES = [
     ("app/content/gacha_model.py", (("_HEADERS", None),)),
     ("app/search_popup.py", (("GROUP_LABELS", None),)),
     ("app/setting_interface.py", (("DESCRIPTIONS", None),)),
-    ("app/pages/run_mode.py", (("TAGS", None), ("DETAILS", None))),
+    ("app/pages/run_mode.py", (("TAGS", None), ("DETAILS", None), ("LINUX_LOCAL", None))),
     ("app/pages/tasks.py", (("PROGRESS_LABELS", None), ("GROUPS", None))),
     ("app/content/special_model.py", (("STATE_TEXT", None), ("ROW_TEXT", None), ("REASONS", None), ("OUTCOMES", None))),
     ("app/special_interface.py", (("SUBTITLE", None), ("NOTE_TEXT", None))),

@@ -57,6 +57,10 @@ game_process_name: StarRail # 游戏进程名。
 game_path: C:\Program Files\Star Rail\Game\StarRail.exe # 游戏安装路径。
 game_launch_method: direct # 游戏启动方式：direct（直接启动）、epic（通过 Epic 启动）。路径仍指向 StarRail.exe。
 
+# Linux 本地客户端配置
+linux_launch_command: "" # Linux 启动游戏的命令。留空时自动使用已安装的 the-honkers-railway-launcher，其他启动器请填写能直接启动游戏的命令。
+linux_gamescope_mode: window # Linux 运行方式：window（在 gamescope 窗口中运行）、headless（无窗口运行）、off（不使用 gamescope，任务期间游戏必须保持在前台）。
+
 launcher_title_name: 米哈游启动器 # 启动器类型及窗口标题，可选 米哈游启动器、HoYoPlay。
 launcher_process_name: HYP # 米哈游启动器进程名。
 launcher_path: C:\Program Files\miHoYo Launcher\launcher.exe # 米哈游启动器安装路径。

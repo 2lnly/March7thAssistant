@@ -14748,3 +14748,95 @@ msgstr "待機がこの時間を超えると今回の実行を停止します。
 
 msgid "排队超过了“最大排队等待时间”。可以错开高峰再运行，或在本页“云·星穹铁道”里调大这个时间或设为“无限制”。"
 msgstr "待機が「最大待機時間」を超えました。混雑する時間帯を避けて再実行するか、このページの「クラウド・崩壊：スターレイル」でこの時間を長くするか「無制限」に設定してください。"
+
+#: app/content/settings/run_mode.py
+msgid "启动命令"
+msgstr "起動コマンド"
+
+#: app/content/settings/run_mode.py
+msgid "自动使用已安装的 the-honkers-railway-launcher；其他启动器请填写能直接启动游戏的命令"
+msgstr "インストール済みの the-honkers-railway-launcher を自動で使用します。他のランチャーの場合は、ゲームを直接起動できるコマンドを入力してください"
+
+#: app/content/settings/run_mode.py
+msgid "游戏窗口"
+msgstr "ゲームウィンドウ"
+
+#: app/content/settings/run_mode.py
+msgid "gamescope 为游戏提供独立的 1920×1080 画面和键鼠，任务运行时可以照常使用电脑；下次启动游戏时生效"
+msgstr "gamescope はゲームに専用の 1920×1080 画面とキーボード・マウスを用意するため、タスク実行中も PC を普段どおり使えます。次回のゲーム起動時に反映されます"
+
+#: app/content/settings/run_mode.py
+msgid "在 gamescope 窗口中运行"
+msgstr "gamescope ウィンドウで実行"
+
+#: app/content/settings/run_mode.py
+msgid "不使用 gamescope（需保持前台）"
+msgstr "gamescope を使わない（前面に表示し続ける必要あり）"
+
+#: app/content/setup_model.py
+msgid "启动器：{name}"
+msgstr "ランチャー：{name}"
+
+#: app/content/setup_model.py
+msgid "没有找到启动器，请在「设置 › 运行方式」填写启动命令"
+msgstr "ランチャーが見つかりません。「設定 › 実行方法」で起動コマンドを入力してください"
+
+#: app/content/setup_model.py
+msgid "已安装 gamescope"
+msgstr "gamescope はインストール済みです"
+
+#: app/content/setup_model.py
+msgid "没有找到 gamescope，请先安装"
+msgstr "gamescope が見つかりません。先にインストールしてください"
+
+#: app/content/setup_model.py
+msgid "已安装 xclip，可以自动兑换兑换码"
+msgstr "xclip はインストール済みです。交換コードを自動で使用できます"
+
+#: app/content/setup_model.py
+msgid "没有找到 xclip，不能自动填写兑换码"
+msgstr "xclip が見つからないため、交換コードを自動入力できません"
+
+#: app/content/setup_model.py
+msgid "启动器已就绪"
+msgstr "ランチャーの準備ができました"
+
+#: app/setup/steps.py
+msgid "用你已安装的启动器运行游戏，任务运行时可以照常使用电脑"
+msgstr "インストール済みのランチャーでゲームを実行します。タスク実行中も PC を普段どおり使えます"
+
+#: app/setup/steps.py
+msgid "支持清体力、每日实训、差分宇宙、货币战争和深渊等大部分任务"
+msgstr "開拓力消化、デイリー訓練、階差宇宙、マネーウォーズ、高難度コンテンツなど、ほとんどのタスクに対応しています"
+
+#: app/setup/steps.py
+msgid "需要安装 gamescope；不支持锄大地、模拟宇宙、不可知域和欢闹厨房"
+msgstr "gamescope が必要です。フィールド周回、模擬宇宙、不可知域、キッチンイベントには対応していません"
+
+#: app/setup/steps.py
+msgid "在启动器里能正常进入游戏，并且已经登录过一次"
+msgstr "ランチャーから正常にゲームを開始でき、一度ログイン済みである"
+
+#: app/setup/steps.py
+msgid "关闭 MangoHud 等悬浮显示"
+msgstr "MangoHud などのオーバーレイをオフにする"
+
+#: app/setup/steps.py
+msgid "准备本地客户端"
+msgstr "ローカルクライアントの準備"
+
+#: app/setup/steps.py
+msgid "小助手通过你已安装的启动器运行游戏，不需要选择游戏路径。"
+msgstr "アシスタントはインストール済みのランチャーでゲームを実行するため、ゲームのパスを選ぶ必要はありません。"
+
+#: app/pages/run_mode.py
+msgid "Linux"
+msgstr "Linux"
+
+#: module/docs/catalog.py
+msgid "Linux 本地客户端"
+msgstr "Linux ローカルクライアント"
+
+#: app/pages/run_mode.py
+msgid "用已安装的启动器在 Wine 中运行 PC 版游戏，支持大部分任务。"
+msgstr "インストール済みのランチャーを使い、Wine で PC 版を実行します。ほとんどのタスクに対応しています。"

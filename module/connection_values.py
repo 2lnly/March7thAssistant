@@ -1,10 +1,19 @@
 """Normalize stored backend/profile choices without loading a configuration instance."""
 
 import os
+import sys
 
 # 由控制器直接取帧、发送触摸的设备后端，界面固定为 touch_720，共用触屏任务流。
 # 设备端服务、云 App、剪贴板等安卓专有逻辑仍判断 backend == "adb"。
 TOUCH_DEVICE_BACKENDS = frozenset({"adb", "playcover"})
+
+
+# Linux 的本地客户端由第三方启动器在 Wine 中运行，截图和输入走 X11，见 module/game/linux_local.py。
+LINUX_LOCAL_CLIENT = sys.platform == "linux" and not hasattr(sys, "getandroidapilevel")
+
+
+def is_linux_local(backend):
+    return LINUX_LOCAL_CLIENT and backend == "local"
 
 
 def is_touch_device(backend):

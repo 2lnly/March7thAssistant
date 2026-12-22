@@ -67,18 +67,26 @@ ANDROID_WEBCLOUD_TASKS = frozenset({
     "unknowable",
 })
 HOST_TASKS = frozenset({"app_update", "notify"})
+# 依赖 Windows 程序、注册表或尚未适配 X11 输入的任务。
+LINUX_LOCAL_UNSUPPORTED_TASKS = frozenset({
+    "game_update", "game_pre_download", "mobileui_update", "kitchen", "unknowable", "unknowabletemp",
+    "fight", "fight_gui", "fight_update", "universe", "universe_gui", "universe_update",
+})
 UNSUPPORTED_TASK = "当前后端不支持，未执行"
 
 
 def task_is_supported(task_id, config=None):
     import sys
     from module.config.platform import get_control_backend, get_ui_profile
+    from module.connection_values import is_linux_local
 
     backend = get_control_backend(config)
     if sys.platform == "android" and backend == "cloud":
         return task_id in ANDROID_WEBCLOUD_TASKS
     if task_id == "adb_check":
         return backend == "adb"
+    if is_linux_local(backend) and task_id in LINUX_LOCAL_UNSUPPORTED_TASKS:
+        return False
     if task_id in ("unknowable", "unknowabletemp"):
         return (get_ui_profile(config).name == "pc_1080"
                 and (backend == "cloud" or sys.platform == "win32" and backend == "local"))

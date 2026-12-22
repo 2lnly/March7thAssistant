@@ -218,6 +218,7 @@ CHOICES = {
     'fight_operation_mode': {'exe': '集成', 'source': '源码'},
     'game_launch_method': {'direct': '直接启动', 'epic': '通过 Epic 启动'},
     'launcher_title_name': {'米哈游启动器': '米哈游启动器', 'HoYoPlay': 'HoYoPlay'},
+    'linux_gamescope_mode': {'window': '在 gamescope 窗口中运行', 'headless': '无窗口运行', 'off': '不使用 gamescope（需保持前台）'},
     'local_control_mode': {'foreground': '前台', 'background': '后台'},
     'log_level': {'INFO': '简洁', 'DEBUG': '详细'},
     'notify_level': {'all': '推送所有通知', 'error': '仅推送错误通知'},

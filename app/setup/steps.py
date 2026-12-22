@@ -13,11 +13,16 @@ from app.gacha.chips import Chip
 from app.overview.widgets import ElidedLabel, IconTile, LinkButton
 from app.pages import style
 from app.pages.common import Divider, NoticeStrip, bare_switch, icon_of, is_evernight, secondary
+from module.connection_values import is_linux_local
 from module.localization import tr
 from .widgets import CandidateRow, Choice, ElidedComboBox, FieldRow, Group, Notes, PowerTile, TaskTile
 
 
 def mode_notes(value):
+    if is_linux_local(value):
+        return (("check", tr("用你已安装的启动器运行游戏，任务运行时可以照常使用电脑")),
+                ("check", tr("支持清体力、每日实训、差分宇宙、货币战争和深渊等大部分任务")),
+                ("alert", tr("需要安装 gamescope；不支持锄大地、模拟宇宙、不可知域和欢闹厨房")))
     return {
         "local": (("check", tr("支持全部任务，可以在前台运行，也可以设成后台运行，边挂机边用电脑")),
                   ("check", tr("分辨率会自动调成 1920×1080，不用自己改")),
@@ -466,6 +471,34 @@ class PlayCoverGame(QWidget):
         return True, ""
 
 
+class LinuxGame(QWidget):
+    """Linux 由第三方启动器运行游戏，不需要选择游戏路径；这一步检查所需的程序。"""
+
+    def __init__(self, step):
+        super().__init__(step.view)
+        self.model = step.model
+        self.checks = Notes(self)
+        self.noteTitle = StrongBodyLabel(tr("运行前请确认"), self)
+        self.notes = Notes(self)
+        self.notes.setNotes((("dot", tr("在启动器里能正常进入游戏，并且已经登录过一次")),
+                             ("dot", tr("游戏语言是简体中文")),
+                             ("dot", tr("关闭 MangoHud 等悬浮显示"))))
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(12)
+        layout.addWidget(self.checks)
+        layout.addSpacing(4)
+        layout.addWidget(self.noteTitle)
+        layout.addWidget(self.notes)
+        layout.addStretch(1)
+
+    def enter(self):
+        self.checks.setNotes(tuple(("check" if check.ok else "alert", check.text) for check in self.model.linux_checks()))
+
+    def leave(self):
+        return True, ""
+
+
 class GameStep(Step):
     PAGES = {"local": LocalGame, "cloud": CloudGame, "adb": AndroidGame, "playcover": PlayCoverGame}
 
@@ -475,6 +508,8 @@ class GameStep(Step):
         self._backend = None
 
     def title(self):
+        if is_linux_local(self.model.backend()):
+            return tr("准备本地客户端")
         return {"cloud": tr("准备云游戏"), "adb": tr("连接设备"), "playcover": tr("准备 PlayCover")}.get(
             self.model.backend(), tr("找到游戏"))
 
@@ -486,10 +521,12 @@ class GameStep(Step):
             self.setHeading(tr("连接设备"), tr("连接要运行游戏的手机或模拟器。"))
         elif backend == "playcover":
             self.setHeading(tr("准备 PlayCover"), tr("小助手通过 PlayCover 的 MaaTools 接口截图和点击，不需要选择游戏路径。"))
+        elif is_linux_local(backend):
+            self.setHeading(tr("准备本地客户端"), tr("小助手通过你已安装的启动器运行游戏，不需要选择游戏路径。"))
         else:
             self.setHeading(tr("游戏安装在哪里？"), tr("小助手需要知道 StarRail.exe 的位置，才能替你启动游戏。"))
         if backend not in self.pages:
-            page = self.PAGES[backend](self)
+            page = (LinuxGame if is_linux_local(backend) else self.PAGES[backend])(self)
             self.pages[backend] = page
             self.body.addWidget(page)
             if isinstance(page, LocalGame):

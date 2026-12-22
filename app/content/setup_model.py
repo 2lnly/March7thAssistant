@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 import ntpath
 import os
+import shutil
 
 from PySide6.QtCore import QObject, QRunnable, QThreadPool, Signal, Slot
 
@@ -10,6 +11,7 @@ from app.content import backend
 from app.content.settings_state import config_events
 from app.tools.adb_service import backend_changes
 from module.config import cfg
+from module.connection_values import is_linux_local
 from module.game.cloud_webkit import is_webkit_supported_platform
 from module.localization import tr
 from module.overview.labels import post_action_label
@@ -38,6 +40,13 @@ class CloudView:
     browser: str
     browsers: tuple[tuple[str, str], ...]
     headless: bool
+
+
+@dataclass(frozen=True)
+class LinuxCheck:
+    ok: bool
+    required: bool
+    text: str
 
 
 @dataclass(frozen=True)
@@ -257,6 +266,23 @@ class SetupModel(QObject):
             self._game_before = self._game_values()
         return result
 
+    def linux_checks(self):
+        """Linux 本地客户端所需的程序是否已安装。"""
+        from module.game.linux_local import launcher_command
+        try:
+            launcher = launcher_command(self.config.get_value("linux_launch_command"))
+        except ValueError:
+            launcher = None
+        gamescope = self.config.get_value("linux_gamescope_mode") == "off" or bool(shutil.which("gamescope"))
+        xclip = bool(shutil.which("xclip"))
+        return (
+            LinuxCheck(bool(launcher), True, tr("启动器：{name}").format(name=launcher[0]) if launcher else tr(
+                "没有找到启动器，请在「设置 › 运行方式」填写启动命令")),
+            LinuxCheck(gamescope, True, tr("已安装 gamescope") if gamescope else tr("没有找到 gamescope，请先安装")),
+            LinuxCheck(xclip, False, tr("已安装 xclip，可以自动兑换兑换码") if xclip else tr(
+                "没有找到 xclip，不能自动填写兑换码")),
+        )
+
     def cloud(self) -> CloudView:
         if is_webkit_supported_platform():
             browsers = (
@@ -404,6 +430,9 @@ class SetupModel(QObject):
                 cloud = self.cloud()
                 mode = tr("无窗口") if cloud.headless else tr("有窗口")
                 return " · ".join((dict(cloud.browsers).get(cloud.browser, cloud.browser), mode)), "success"
+            if is_linux_local(self.backend()):
+                missing = [check for check in self.linux_checks() if check.required and not check.ok]
+                return (missing[0].text, "warning") if missing else (tr("启动器已就绪"), "success")
             game = self.game()
             if game:
                 return " · ".join(filter(None, (game.server_text, game.source_text))), "success"

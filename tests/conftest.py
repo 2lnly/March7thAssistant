@@ -24,6 +24,13 @@ def pytest_configure(config):
     config.add_cleanup(patch.undo)
 
 
+@pytest.fixture(autouse=True)
+def windows_local_client(monkeypatch):
+    """现有用例在各系统上模拟的都是 Windows 本地客户端；Linux 本地客户端的用例自行开启。"""
+    from module import connection_values
+    monkeypatch.setattr(connection_values, "LINUX_LOCAL_CLIENT", False)
+
+
 @pytest.fixture
 def isolated_layout(tmp_path, monkeypatch):
     """Give one test its own desktop installation and userdata, independent of cwd."""

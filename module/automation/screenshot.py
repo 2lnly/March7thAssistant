@@ -4,13 +4,13 @@ from PIL import Image
 from .background_input import GameWindowLost
 from .windows_input import WindowsInputApi
 from module.config import cfg
-from module.config.platform import get_control_backend, get_ui_profile, is_touch_device
+from module.config.platform import controller_captures, get_control_backend, get_ui_profile, is_touch_device
 
 
 class Screenshot:
     @staticmethod
     def is_application_fullscreen(window):
-        if get_control_backend(cfg) != "local":
+        if controller_captures(get_control_backend(cfg)):
             return True
         import pyautogui
         screen_width, screen_height = pyautogui.size()
@@ -21,7 +21,7 @@ class Screenshot:
         backend = get_control_backend(cfg)
         if backend == "cloud":
             return 1920, 1080
-        if backend != "local":
+        if controller_captures(backend):
             from module.game import get_game_controller
             return get_game_controller(backend).get_resolution()
         import win32gui  # 延迟导入，避免非 Windows 平台报错
@@ -30,7 +30,7 @@ class Screenshot:
 
     @staticmethod
     def get_window_region(window):
-        if get_control_backend(cfg) != "local":
+        if controller_captures(get_control_backend(cfg)):
             return (0, 0, *Screenshot.get_window_real_resolution(window))
         if Screenshot.is_application_fullscreen(window):
             return (window.left, window.top, window.width, window.height)
@@ -42,7 +42,7 @@ class Screenshot:
 
     @staticmethod
     def get_window(title):
-        if get_control_backend(cfg) != "local":
+        if controller_captures(get_control_backend(cfg)):
             return False
         import pyautogui
         windows = pyautogui.getWindowsWithTitle(title)
@@ -131,7 +131,7 @@ class Screenshot:
     def take_screenshot(title, crop=(0, 0, 1, 1), use_background_screenshot=None, prefer_frame_screenshot=True,
                         require_background=None, capture_deadline=None):
         backend = get_control_backend(cfg)
-        if backend != "local":
+        if controller_captures(backend):
             from module.game import get_game_controller
             options = {"capture_deadline": capture_deadline} if is_touch_device(backend) else {}
             return get_game_controller(backend).capture_frame(crop=crop, prefer_frame=prefer_frame_screenshot, **options)
