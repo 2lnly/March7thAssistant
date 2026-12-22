@@ -33,6 +33,12 @@ linux_gamescope_mode: window
 
 Launcher updates and prompts appear in the gamescope window. Deal with them, then run the task again. Launcher output is saved as `linux_game.log` in the log folder.
 
+### When the launcher does not start the game by itself
+
+With `--run-game`, the launcher starts the game directly only if nothing needs your attention. It stays on its own window when the game has an update or a pre-download, or when its compatibility patch has not been verified for your game version. The assistant reports this in the log and keeps waiting, so you can click Launch in the launcher window.
+
+`the-honkers-railway-launcher --just-run-game` skips this for pre-downloads and unverified patches. During a pre-download it also skips the check even if the patch is marked broken or unsafe. A patch that does not suit the game version may get your account banned, so only use it as the launch command if you accept that risk.
+
 ## Limitations
 
 - **Supported**: Trailblaze Power, Daily Training, rewards, Echo of War, Divergent Universe, Currency Wars, Memory of Chaos, Pure Fiction, Apocalyptic Shadow and redemption codes.

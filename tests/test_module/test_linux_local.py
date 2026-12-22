@@ -190,6 +190,25 @@ def test_missing_gamescope_does_not_start_the_launcher(controller, monkeypatch):
     assert controller.start_game_process() is False
 
 
+@pytest.mark.parametrize("mode, advice", [("window", "手动启动"), ("headless", "gamescope 窗口中运行")])
+def test_launcher_waiting_for_the_user_is_reported_once(controller, monkeypatch, mode, advice):
+    warnings = []
+    now = [100.0]
+    controller.gamescope_mode = mode
+    monkeypatch.setattr(controller, "log_warning", warnings.append)
+    monkeypatch.setattr(controller, "is_game_running", lambda: False)
+    monkeypatch.setattr(controller, "process_running", lambda: False)
+    monkeypatch.setattr(controller, "_attach", lambda: (None, None))
+    monkeypatch.setattr(linux_local, "_own_gamescopes", lambda: [object()])
+    monkeypatch.setattr(linux_local, "_launch_in_progress", lambda _process: True)
+    monkeypatch.setattr(linux_local.time, "monotonic", lambda: now[0])
+    assert controller.start_game_process()
+    assert not controller.switch_to_game() and not warnings
+    now[0] += linux_local._LAUNCHER_WAITING_SECONDS
+    assert not controller.switch_to_game() and not controller.switch_to_game()
+    assert len(warnings) == 1 and advice in warnings[0]
+
+
 def test_drag_releases_the_button_when_interrupted(controller, attach):
     session = attach(Session())
     handler = X11Input(controller, Log())

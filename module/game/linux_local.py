@@ -37,6 +37,8 @@ _BACKGROUND_PROCESSES = frozenset({
 })
 # 游戏退出后留给启动器收尾的时间。
 _LAUNCHER_EXIT_SECONDS = 10.0
+# 启动器运行这么久仍没有游戏进程时，提示用户查看启动器。
+_LAUNCHER_WAITING_SECONDS = 45.0
 _PROCESS_EXIT_SECONDS = 3.0
 
 _SYSTEM_COMMANDS = {
@@ -130,6 +132,7 @@ class LinuxLocalGameController(LocalGameController):
         self._x11_lock = RLock()
         self._session = None
         self._gamescope = False
+        self._launcher_deadline = None
         super().__init__(cfg, logger)
 
     def reload_config(self, cfg):
@@ -227,6 +230,7 @@ class LinuxLocalGameController(LocalGameController):
         """gamescope 中的游戏始终有焦点；直接在桌面上运行时请求切到前台，并确认焦点确实在游戏上。"""
         session, window = self._attach()
         if session is None:
+            self._report_waiting_launcher()
             return False
         if self._gamescope or session.has_focus(window):
             return True
@@ -238,6 +242,20 @@ class LinuxLocalGameController(LocalGameController):
             time.sleep(0.1)
         self.log_warning("桌面没有把游戏窗口切到前台，请手动点击游戏窗口，或改用 gamescope 运行游戏")
         return False
+
+    def _report_waiting_launcher(self):
+        """启动器停在自己的界面时提示一次原因，而不是一直等到启动超时。"""
+        if self._launcher_deadline is None or time.monotonic() < self._launcher_deadline:
+            return
+        self._launcher_deadline = None
+        if self.process_running():
+            return
+        message = "启动器还没有启动游戏，可能需要更新、可以预下载，或者兼容补丁尚未验证支持当前游戏版本。"
+        if self.gamescope_mode == "headless":
+            message += "请先把「游戏窗口」改为在 gamescope 窗口中运行，再查看启动器的提示"
+        else:
+            message += "请在启动器窗口中查看提示并手动启动，小助手会继续等待"
+        self.log_warning(message)
 
     def game_server(self):
         """按正在运行的客户端判断服务器：cn、global，无法判断时返回 None。"""
@@ -311,6 +329,7 @@ class LinuxLocalGameController(LocalGameController):
         for gamescope in _own_gamescopes():
             if _launch_in_progress(gamescope):
                 self.launched_new_process = False
+                self._launcher_deadline = time.monotonic() + _LAUNCHER_WAITING_SECONDS
                 self.log_info("启动器正在启动游戏，等待游戏窗口就绪")
                 return True
             _close_gamescope(gamescope)
@@ -340,6 +359,7 @@ class LinuxLocalGameController(LocalGameController):
             self.log_error(f"启动游戏时发生错误：{error}")
             return False
         self.launched_new_process = True
+        self._launcher_deadline = time.monotonic() + _LAUNCHER_WAITING_SECONDS
         self.log_info(f"游戏启动：{shlex.join(command)}")
         self.log_info(f"启动器输出保存在 {launch_log}")
         return True
