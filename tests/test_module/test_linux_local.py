@@ -30,7 +30,7 @@ class Session:
         self.window, self.gamescope, self.focus = window, gamescope, focus
         self.events, self.closed, self.activated = [], False, 0
 
-    def find_window(self, _names):
+    def find_window(self, _names, _pids=frozenset()):
         return self.window
 
     def is_gamescope(self):
@@ -136,6 +136,19 @@ def test_gamescope_icon_loader_is_not_mistaken_for_the_launcher(launched, expect
     icon_loader = FakeProcess("bwrap", FakeProcess("bwrap", FakeProcess("glycin-svg")))
     gamescope = FakeProcess("gamescope-wl", icon_loader, FakeProcess("gamescopereaper", *launched))
     assert linux_local._launch_in_progress(gamescope) is expected
+
+
+@pytest.mark.parametrize("window_class, window_pid, expected", [
+    (("starrail.exe", "starrail.exe"), None, True),   # 普通 Wine
+    (("steam_proton", "steam_proton"), 42, True),     # 基于 Proton 的 Wine
+    (("steam_app_0", "steam_app_0"), 42, True),
+    (("steam_proton", "steam_proton"), 7, False),     # 桌面上其他用 Proton 运行的游戏
+    (("steam_proton", "steam_proton"), None, False),
+    (("firefox", "Firefox"), 42, False),              # 其他沙盒里编号恰好相同的程序
+    (None, 42, False),
+])
+def test_game_window_is_recognised_across_wine_builds(window_class, window_pid, expected):
+    assert x11._is_game_window(window_class, window_pid, {"starrail", "starrail.exe"}, {42}) is expected
 
 
 def test_capture_uses_window_relative_positions(controller, attach):

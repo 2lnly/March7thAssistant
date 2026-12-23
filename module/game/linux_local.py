@@ -131,6 +131,7 @@ class LinuxLocalGameController(LocalGameController):
     def __init__(self, cfg, logger=None):
         self._x11_lock = RLock()
         self._session = None
+        self._session_pids = frozenset()
         self._gamescope = False
         self._launcher_deadline = None
         super().__init__(cfg, logger)
@@ -163,7 +164,7 @@ class LinuxLocalGameController(LocalGameController):
         with self._x11_lock:
             if self._session is not None:
                 try:
-                    window = self._session.find_window(self._names())
+                    window = self._session.find_window(self._names(), self._session_pids)
                     if window is not None:
                         return self._session, window
                 except X11Error as error:
@@ -172,7 +173,8 @@ class LinuxLocalGameController(LocalGameController):
                 self._close_session()
 
             tried = set()
-            for process in find_game_processes(self._names()):
+            processes = find_game_processes(self._names())
+            for process in processes:
                 if process.display in tried:
                     continue
                 tried.add(process.display)
@@ -182,7 +184,8 @@ class LinuxLocalGameController(LocalGameController):
                     self.log_debug(str(error))
                     continue
                 try:
-                    window = session.find_window(self._names())
+                    pids = frozenset().union(*(item.pids for item in processes if item.display == process.display))
+                    window = session.find_window(self._names(), pids)
                     gamescope = window is not None and session.is_gamescope()
                 except X11Error as error:
                     self.log_debug(str(error))
@@ -195,7 +198,7 @@ class LinuxLocalGameController(LocalGameController):
                     raise InputInterrupted(
                         "游戏启用了 gamescope 的 Vulkan 层，只能截到黑屏。请关闭游戏后由小助手启动，"
                         "或在启动器中为游戏设置环境变量 ENABLE_GAMESCOPE_WSI=0")
-                self._session, self._gamescope = session, gamescope
+                self._session, self._session_pids, self._gamescope = session, pids, gamescope
                 self.log_debug(f"已连接游戏窗口：显示 {session.name}，{window.width}×{window.height}，"
                                f"{'gamescope' if gamescope else '桌面窗口'}")
                 return session, window

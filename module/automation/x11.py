@@ -44,6 +44,7 @@ class GameProcess:
     xauthority: str | None
     # gamescope 的 Vulkan 层会绕过 X 窗口直接提交画面，启用时从窗口只能截到黑屏。
     bypasses_window: bool
+    pids: frozenset = frozenset()
 
 
 @dataclass(frozen=True)
@@ -51,6 +52,24 @@ class GameWindow:
     id: int
     width: int
     height: int
+
+
+def _process_ids(pid):
+    """进程在各层 PID 命名空间里的编号。Flatpak 里的 Wine 只知道沙盒内的编号。"""
+    try:
+        status = Path(f"/proc/{pid}/status").read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return frozenset({pid})
+    values = next((line.split()[1:] for line in status.splitlines() if line.startswith("NSpid:")), ())
+    return frozenset({pid, *map(int, values)})
+
+
+def _is_game_window(window_class, window_pid, names, pids):
+    """普通 Wine 用可执行文件名作为窗口类名；基于 Proton 的 Wine 统一写成 steam_proton 等名称，再按进程编号确认。"""
+    classes = {part.lower() for part in window_class or ()}
+    if classes & names:
+        return True
+    return window_pid in pids and any(name == "steam_proton" or name.startswith("steam_app_") for name in classes)
 
 
 def find_game_processes(names):
@@ -67,7 +86,7 @@ def find_game_processes(names):
             continue
         if env.get("DISPLAY"):
             found.append(GameProcess(process.pid, env["DISPLAY"], env.get("XAUTHORITY"),
-                                     env.get("ENABLE_GAMESCOPE_WSI") == "1"))
+                                     env.get("ENABLE_GAMESCOPE_WSI") == "1", _process_ids(process.pid)))
     return found
 
 
@@ -215,16 +234,22 @@ class X11Session:
             yield child
             yield from self._windows(child)
 
-    def find_window(self, names):
-        """按窗口类名查找正在显示的最大窗口；Wine 用可执行文件名作为类名。"""
-        from Xlib import X
+    def find_window(self, names, pids=frozenset()):
+        """查找游戏正在显示的最大窗口。pids 为游戏进程的编号。"""
+        from Xlib import X, Xatom
         from Xlib.error import XError
 
         best = None
         with self._request():
+            pid_atom = self._display.intern_atom("_NET_WM_PID")
             for window in self._windows(self._root):
                 try:
-                    if not {part.lower() for part in window.get_wm_class() or ()} & names:
+                    window_class = window.get_wm_class()
+                    if not window_class:
+                        continue
+                    window_pid = window.get_full_property(pid_atom, Xatom.CARDINAL)
+                    if not _is_game_window(window_class, window_pid.value[0] if window_pid and window_pid.value else None,
+                                           names, pids):
                         continue
                     if window.get_attributes().map_state != X.IsViewable:
                         continue
